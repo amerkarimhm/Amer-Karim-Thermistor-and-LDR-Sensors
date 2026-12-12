@@ -1,0 +1,10 @@
+{
+  "name": "amer-karim-thermistor-and-ldr-sensors",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Thermistor and LDR sensors by Amer Karim: the resistance of a thermistor against temperature and back, the light dependence of an LDR from two calibration points, and the output of a divider built round the sensor",
+  "type": "commonjs",
+  "scripts": { "test": "node --test" },
+  "license": "MIT",
+  "author": "Amer Karim"
+}

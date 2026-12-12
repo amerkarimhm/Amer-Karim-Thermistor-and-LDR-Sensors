@@ -1,0 +1,28 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ["18", "20", "22"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Syntax check the library the page loads
+        run: node --check lib.js
+      - name: Test suite
+        run: npm test
+      - name: The page still loads that library
+        run: |
+          grep -q 'src="lib.js"' index.html
+          grep -q 'Amer Karim' index.html
+          echo "page wiring ok"

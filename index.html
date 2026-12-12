@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amer Karim — الثرمستور والمقاومة الضوئية</title>
+<style>
+  :root{--bg:#0f1720;--card:#16222e;--line:#27394a;--ink:#e8eef4;--dim:#9db0c2;--ok:#3ddc97;--bad:#ff6b6b;--accent:#4aa8ff}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI","Noto Naskh Arabic",Tahoma,sans-serif;line-height:1.7;padding:20px 14px 60px}
+  header{max-width:900px;margin:0 auto 22px}
+  h1{font-size:1.5rem;margin:0 0 6px}
+  .sub{color:var(--dim);font-size:.95rem;margin:0}
+  main{max-width:900px;margin:0 auto;display:grid;gap:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .card h2{font-size:1.1rem;margin:0 0 4px}
+  .hint{color:var(--dim);font-size:.88rem;margin:0 0 14px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+  @media(max-width:640px){.row,.row3{grid-template-columns:1fr}}
+  label{display:block;font-size:.9rem;color:var(--dim);margin-bottom:5px}
+  input{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#0c141c;color:var(--ink);font-size:1rem;font-family:inherit}
+  input.ltr{direction:ltr;text-align:left;font-family:"Consolas","Courier New",monospace}
+  button{margin-top:14px;padding:10px 22px;border:0;border-radius:10px;background:var(--accent);color:#04121f;font-size:1rem;font-weight:700;cursor:pointer;font-family:inherit}
+  .out{margin-top:14px;font-size:.98rem}
+  .out table{width:100%;border-collapse:collapse}
+  .out td,.out th{padding:6px 6px;border-top:1px solid var(--line);text-align:right}
+  .out td:first-child{color:var(--dim);width:50%}
+  .out th{color:var(--dim);font-weight:600;font-size:.86rem;border-top:0}
+  .err{color:var(--bad)}
+  .ltr{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:"Consolas","Courier New",monospace}
+  code{background:#0c141c;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-family:"Consolas","Courier New",monospace;font-size:.9em;direction:ltr;unicode-bidi:isolate;display:inline-block}
+  footer{max-width:900px;margin:26px auto 0;color:var(--dim);font-size:.85rem}
+</style>
+</head>
+<body>
+<header>
+  <h1>الثرمستور والمقاومة الضوئية</h1>
+  <p class="sub">مقاومة الثرمستور مع درجة الحرارة <code>R = R0 e^(B(1/T - 1/T0))</code>، والحرارة من مقاومة مقاسة، واعتماد المقاومة الضوئية على الإضاءة من نقطتي معايرة، والجهد الذي يعطيه مقسم الجهد عندما يكون الحساس أحد مقاومتيه. كل رقم على الصفحة يخرج من <code>lib.js</code>، وهو نفس الملف الذي يشغّل الاختبارات.</p>
+</header>
+<main>
+  <section class="card">
+    <h2>١) مقاومة الثرمستور</h2>
+    <p class="hint">مثال: <code>10</code> كيلو أوم عند <code>25</code> درجة، وثابت المادة <code>3500</code> كلفن، والحرارة المطلوبة <code>50</code>.</p>
+    <div class="row3">
+      <div><label for="r0">المقاومة المرجعية (kΩ)</label><input id="r0" class="ltr" value="10" autocomplete="off"></div>
+      <div><label for="t0c">الحرارة المرجعية (C)</label><input id="t0c" class="ltr" value="25" autocomplete="off"></div>
+      <div><label for="beta">ثابت B (K)</label><input id="beta" class="ltr" value="3500" autocomplete="off"></div>
+    </div>
+    <div class="row">
+      <div><label for="tc">درجة الحرارة (C)</label><input id="tc" class="ltr" value="50" autocomplete="off"></div>
+      <div><label for="rm">أو مقاومة مقاسة (kΩ)</label><input id="rm" class="ltr" value="4.0326" autocomplete="off"></div>
+    </div>
+    <button id="btnThermistor" type="button">احسب المقاومة</button>
+    <button id="btnTemp" type="button" style="background:#2f4a63;color:var(--ink)">الحرارة من المقاومة</button>
+    <div class="out" id="thermout"></div>
+  </section>
+
+  <section class="card">
+    <h2>٢) المقاومة الضوئية</h2>
+    <p class="hint">من نقطتي معايرة: <code>R = R1 (E1 / E)^γ</code>. مثال: 1 كيلو أوم عند 100 لوكس و10 كيلو أوم عند 10 لوكس.</p>
+    <div class="row">
+      <div><label for="lr1">المقاومة الأولى (kΩ)</label><input id="lr1" class="ltr" value="1" autocomplete="off"></div>
+      <div><label for="le1">الإضاءة الأولى (lux)</label><input id="le1" class="ltr" value="100" autocomplete="off"></div>
+    </div>
+    <div class="row">
+      <div><label for="lr2">المقاومة الثانية (kΩ)</label><input id="lr2" class="ltr" value="10" autocomplete="off"></div>
+      <div><label for="le2">الإضاءة الثانية (lux)</label><input id="le2" class="ltr" value="10" autocomplete="off"></div>
+    </div>
+    <div class="row">
+      <div><label for="lux">الإضاءة المطلوبة (lux)</label><input id="lux" class="ltr" value="50" autocomplete="off"></div>
+      <div></div>
+    </div>
+    <button id="btnLdr" type="button">احسب مقاومة الإضاءة الضوئية</button>
+    <div class="out" id="ldrout"></div>
+  </section>
+
+  <section class="card">
+    <h2>٣) مقسم الجهد مع الحساس</h2>
+    <p class="hint">جهد المصدر على التوالي: الحساس والمقاومة الثابتة، والخرج على الحساس. مثال: <code>5</code> فولت و<code>10</code> كيلو أوم ثابتة.</p>
+    <div class="row">
+      <div><label for="vin">جهد المصدر (V)</label><input id="vin" class="ltr" value="5" autocomplete="off"></div>
+      <div><label for="rf">المقاومة الثابتة (kΩ)</label><input id="rf" class="ltr" value="10" autocomplete="off"></div>
+    </div>
+    <button id="btnDivider" type="button">احسب الخرج</button>
+    <div class="out" id="divout"></div>
+  </section>
+
+  <section class="card">
+    <h2>٤) جدول الخرج مع الحرارة والحساسية</h2>
+    <p class="hint">كل <code>10</code> درجات من <code>0</code> إلى <code>100</code>، مع تغير الخرج لكل درجة عند الحرارة الحالية.</p>
+    <button id="btnTable" type="button">اعرض الجدول</button>
+    <div class="out" id="tableout"></div>
+  </section>
+</main>
+<footer>Amer Karim — أداة الثرمستور والمقاومة الضوئية للثانوية العامة. الحرارة بالكلفن داخل القانون، وثابت B للمادة نفسها.</footer>
+<script src="lib.js"></script>
+<script>
+(function () {
+  'use strict';
+  var S = window.Sensors;
+
+  function ltr(t) { return '<span class="ltr">' + t + '</span>'; }
+  function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function row(label, value) { return '<tr><td>' + label + '</td><td>' + value + '</td></tr>'; }
+  function fail(id, e) { document.getElementById(id).innerHTML = '<span class="err">' + esc(e.message || e) + '</span>'; }
+  function val(id) { return document.getElementById(id).value; }
+  function f(x, d) { return Number(x).toFixed(d === undefined ? 4 : d); }
+
+  function params() {
+    return {
+      r0Ohm: Number(val('r0')) * 1000,
+      t0C: val('t0c'),
+      betaK: val('beta')
+    };
+  }
+
+  function runThermistor() {
+    try {
+      var p = params();
+      var r = S.thermistorResistance({ r0Ohm: p.r0Ohm, t0C: p.t0C, betaK: p.betaK, tC: val('tc') });
+      document.getElementById('thermout').innerHTML = '<table>' +
+        row('المقاومة عند ' + esc(val('tc')) + ' درجة', ltr(f(r.resistanceKilo, 4) + ' kΩ')) +
+        row('بالإنجليزية', ltr(f(r.resistanceOhm, 1) + ' Ω')) +
+        row('الحرارة بالكلفن', ltr(f(r.kelvin, 2) + ' K')) +
+        '</table>';
+    } catch (e) { fail('thermout', e); }
+  }
+
+  function runTemp() {
+    try {
+      var p = params();
+      var t = S.thermistorTemperature({ r0Ohm: p.r0Ohm, t0C: p.t0C, betaK: p.betaK, resistanceOhm: Number(val('rm')) * 1000 });
+      document.getElementById('thermout').innerHTML = '<table>' +
+        row('الحرارة من المقاسة', ltr(f(t.tC, 3) + ' C')) +
+        row('بالكلفن', ltr(f(t.kelvin, 3) + ' K')) +
+        '</table>';
+    } catch (e) { fail('thermout', e); }
+  }
+
+  function runLdr() {
+    try {
+      var r = S.ldrResistance({
+        r1Ohm: Number(val('lr1')) * 1000, e1Lux: val('le1'),
+        r2Ohm: Number(val('lr2')) * 1000, e2Lux: val('le2'), lux: val('lux')
+      });
+      document.getElementById('ldrout').innerHTML = '<table>' +
+        row('الأس γ', ltr(f(r.gamma, 4))) +
+        row('المقاومة عند ' + esc(val('lux')) + ' لوكس', ltr(f(r.resistanceKilo, 4) + ' kΩ')) +
+        row('بالإنجليزية', ltr(f(r.resistanceOhm, 1) + ' Ω')) +
+        '</table>';
+    } catch (e) { fail('ldrout', e); }
+  }
+
+  function runDivider() {
+    try {
+      var p = params();
+      var r = S.thermistorResistance({ r0Ohm: p.r0Ohm, t0C: p.t0C, betaK: p.betaK, tC: val('tc') });
+      var d = S.divider({ supplyV: val('vin'), sensorOhm: r.resistanceOhm, fixedOhm: Number(val('rf')) * 1000 });
+      document.getElementById('divout').innerHTML = '<table>' +
+        row('الخرج على الحساس', ltr(f(d.outputV, 4) + ' V')) +
+        row('التيار في الدائرة', ltr(f(d.currentA * 1000, 4) + ' mA')) +
+        row('نسبة الحساس من المقاومة الكلية', ltr(f(d.sensorShare, 4))) +
+        '</table>';
+    } catch (e) { fail('divout', e); }
+  }
+
+  function runTable() {
+    try {
+      var p = params();
+      var rows = S.table({ r0Ohm: p.r0Ohm, t0C: p.t0C, betaK: p.betaK, supplyV: val('vin'), fixedOhm: Number(val('rf')) * 1000, fromC: 0, toC: 100, stepC: 10 });
+      var h = '<table><tr><th>الحرارة (C)</th><th>المقاومة (kΩ)</th><th>الخرج (V)</th></tr>', i, r;
+      for (i = 0; i < rows.length; i++) {
+        r = rows[i];
+        h += '<tr><td>' + ltr(f(r.tC, 0)) + '</td><td>' + ltr(f(r.resistanceOhm / 1000, 3)) + '</td><td>' + ltr(f(r.outputV, 3)) + '</td></tr>';
+      }
+      h += '</table>';
+      var s = S.sensitivity({ r0Ohm: p.r0Ohm, t0C: p.t0C, betaK: p.betaK, supplyV: val('vin'), fixedOhm: Number(val('rf')) * 1000, tC: val('tc') });
+      h += '<table>' +
+        row('تغير الخرج لكل درجة عند ' + esc(val('tc')), ltr(f(s.voltsPerDegree, 5) + ' V/C')) +
+        row('الخرج عند نفس الحرارة', ltr(f(s.outputAt, 4) + ' V')) +
+        '</table>';
+      document.getElementById('tableout').innerHTML = h;
+    } catch (e) { fail('tableout', e); }
+  }
+
+  document.getElementById('btnThermistor').addEventListener('click', runThermistor);
+  document.getElementById('btnTemp').addEventListener('click', runTemp);
+  document.getElementById('btnLdr').addEventListener('click', runLdr);
+  document.getElementById('btnDivider').addEventListener('click', runDivider);
+  document.getElementById('btnTable').addEventListener('click', runTable);
+  document.getElementById('tc').addEventListener('keydown', function (e) { if (e.key === 'Enter') runThermistor(); });
+  document.getElementById('rm').addEventListener('keydown', function (e) { if (e.key === 'Enter') runTemp(); });
+  document.getElementById('lux').addEventListener('keydown', function (e) { if (e.key === 'Enter') runLdr(); });
+
+  runThermistor();
+  runLdr();
+  runDivider();
+  runTable();
+}());
+</script>
+</body>
+</html>

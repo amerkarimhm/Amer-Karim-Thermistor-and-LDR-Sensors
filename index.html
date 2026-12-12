@@ -121,7 +121,7 @@
       var r = S.thermistorResistance({ r0Ohm: p.r0Ohm, t0C: p.t0C, betaK: p.betaK, tC: val('tc') });
       document.getElementById('thermout').innerHTML = '<table>' +
         row('المقاومة عند ' + esc(val('tc')) + ' درجة', ltr(f(r.resistanceKilo, 4) + ' kΩ')) +
-        row('بالإنجليزية', ltr(f(r.resistanceOhm, 1) + ' Ω')) +
+        row('بالأوم', ltr(f(r.resistanceOhm, 1) + ' Ω')) +
         row('الحرارة بالكلفن', ltr(f(r.kelvin, 2) + ' K')) +
         '</table>';
     } catch (e) { fail('thermout', e); }
@@ -147,7 +147,7 @@
       document.getElementById('ldrout').innerHTML = '<table>' +
         row('الأس γ', ltr(f(r.gamma, 4))) +
         row('المقاومة عند ' + esc(val('lux')) + ' لوكس', ltr(f(r.resistanceKilo, 4) + ' kΩ')) +
-        row('بالإنجليزية', ltr(f(r.resistanceOhm, 1) + ' Ω')) +
+        row('بالأوم', ltr(f(r.resistanceOhm, 1) + ' Ω')) +
         '</table>';
     } catch (e) { fail('ldrout', e); }
   }
